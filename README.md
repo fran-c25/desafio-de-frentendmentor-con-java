@@ -12,10 +12,8 @@ Este proyecto consiste en la creación de un componente de vista previa de un ar
 
 
 ### Links
-<!-- Enlaces -->
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-<!-- URL de la solución: [Agrega la URL de la solución aquí] -->
+- Solution URL: https://www.frontendmentor.io/solutions/resolucion-de-desafio-con-javascript-P6plNJ2i18
 - Live Site URL: https://desafio-articulo-frontendmentor-fran.netlify.app/
 
 
