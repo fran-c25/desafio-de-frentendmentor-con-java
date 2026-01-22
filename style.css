@@ -1,0 +1,228 @@
+:root {
+    --very-dark-grayish-blue: hsl(217, 19%, 35%);
+    --desaturated-dark-blue: hsl(214, 17%, 51%);
+    --grayish-blue: hsl(212, 23%, 69%);
+    --light-grayish-blue: hsl(210, 46%, 95%);
+    --white: hsl(0, 0%, 100%);
+}
+
+body {
+    background-color: var(--light-grayish-blue);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: "Manrope", sans-serif;
+    margin: 0;
+}
+
+main {
+    background-color: var(--white);
+    max-width: 330px;
+    width: 100%;
+    border-radius: 10px;
+    position: relative;
+}
+
+#drawers {
+    width: 100%;
+    border-radius: 10px 10px 0 0;
+    height: 200px;
+}
+
+#text-drawers {
+    padding: 35px 30px 20px 30px;
+}
+
+h1 {
+    font-size: 16px;
+    color: var(--very-dark-grayish-blue);
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 12px 0;
+}
+
+p {
+    font-size: 13px;
+    color: var(--desaturated-dark-blue);
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.person {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 30px;
+}
+
+#avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+h2 {
+    font-size: 13px;
+    color: var(--very-dark-grayish-blue);
+    font-weight: 700;
+    margin: 0 0 2px 0;
+}
+
+.info {
+    justify-self: start;
+}
+
+.info p {
+    color: var(--grayish-blue);
+}
+
+#share-icon {
+    width: 15px;
+    height: 15px;
+    background-color: var(--light-grayish-blue);
+    border-radius: 50%;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    justify-self: end;
+}
+
+/* Estilo cuando el menu de redes está activo */
+#share-icon.active {
+    background-color: var(--desaturated-dark-blue);
+}
+
+#redes {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--very-dark-grayish-blue);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    z-index: 10;
+    border-radius: 0 0 10px 10px;
+    padding: 22px 30px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#redes.active {
+    display: flex;
+}
+
+#redes h3 {
+    color: var(--grayish-blue);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+#redes img {
+    cursor: pointer;
+}
+
+#share-icon-redes {
+    width: 15px;
+    height: 15px;
+    background-color: var(--desaturated-dark-blue);
+    border-radius: 50%;
+    padding: 8px;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+
+/*footer*/
+.attribution {
+    font-size: 11px;
+    text-align: center;
+    position: absolute;
+    bottom: 0;
+}
+
+.attribution a {
+    color: hsl(228, 45%, 44%);
+}
+
+/*desktop*/
+@media (min-width: 1440px) {
+    main {
+        max-width: 730px;
+        display: grid;
+        grid-template-columns: 285px 1fr;
+        grid-template-rows: auto 1fr;
+        grid-column-gap: 0px;
+        grid-row-gap: 0px;
+    }
+
+    #drawers {
+        grid-area: 1 / 1 / 3 / 2;
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 10px 0 0 10px;
+
+    }
+
+    #text-drawers {
+        grid-area: 1 / 2 / 2 / 3;
+        padding: 30px 40px 0px 40px;
+    }
+
+    .person {
+        grid-area: 2 / 2 / 3 / 3;
+        align-self: end;
+    }
+
+    h1 {
+        font-size: 20px;
+        line-height: 1.4;
+        margin: 0 0 15px 0;
+    }
+
+    #redes {
+        position: absolute;
+        bottom: 85px;
+        left: 558px;
+        background-color: var(--very-dark-grayish-blue);
+        display: none;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+
+    #redes.active {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        z-index: 10;
+        width: 250px;
+    }
+
+    #share-icon-redes {
+        display: none;
+    }
+
+    /* Flecha del tooltip apuntando hacia abajo */
+    #redes::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-top: 12px solid var(--very-dark-grayish-blue);
+    }
+}
